@@ -489,6 +489,7 @@
 .field-navy .gl-pick.miss .gl-mark { color: #ff8a80; }
 .gl-due { font-size: 14px; opacity: 0.75; }
 .gl-out { grid-column: 1 / -1; font-size: 13px; opacity: 0.7; }
+.gl-pick .gl-early { font-size: 12px; font-weight: 400; opacity: 0.7; }
 .gl-more { justify-self: start; }
 @media (max-width: 700px) {
   .gl-row, .gl-row.next { grid-template-columns: repeat(3, minmax(0, 1fr)); }

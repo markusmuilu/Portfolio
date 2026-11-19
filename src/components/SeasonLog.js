@@ -36,6 +36,7 @@ function Pick({ g, k, played }) {
     <span className={`gl-pick${hit === true ? " ok" : hit === false ? " miss" : ""}`}>
       {p.team} {pct(p.p, 0)}
       {hit != null && <span className="gl-mark" aria-label={hit ? "called right" : "called wrong"}>{hit ? "✓" : "✗"}</span>}
+      {k === "ps" && g.psr === "early" && <span className="gl-early"> early</span>}
     </span>
   );
 }
@@ -136,6 +137,9 @@ function PlayedRow({ g }) {
           Early prediction: Main {pick(g.early, "pm", g.h, g.a).team} {pct(pick(g.early, "pm", g.h, g.a).p, 0)}
           {g.early.ps != null && `, Shadow ${pick(g.early, "ps", g.h, g.a).team} ${pct(pick(g.early, "ps", g.h, g.a).p, 0)}`}
         </span>
+      )}
+      {g.psr === "early" && (
+        <span className="gl-out">Shadow's final prediction failed, so its early one is shown and counted.</span>
       )}
       {g.r === "early" && (
         <span className="gl-out">Only the early prediction was made; the final one was missed, so this game is not in the record.</span>
