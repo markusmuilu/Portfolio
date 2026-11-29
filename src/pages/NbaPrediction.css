@@ -479,7 +479,7 @@
 .gl-game .win { font-weight: 800; }
 .gl-game .gl-at { font-weight: 400; opacity: 0.6; }
 .gl-score { font-family: var(--mono); font-weight: 400; }
-.gl-cell { display: flex; flex-direction: column; gap: 1px; font-size: 15px; }
+.gl-cell { display: flex; flex-direction: column; gap: 1px; font-size: 15px; align-self: start; }
 .gl-cell small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.6; }
 .gl-price { font-family: var(--mono); font-size: 13px; }
 .gl-odds { font-family: var(--mono); font-size: 12px; opacity: 0.65; }

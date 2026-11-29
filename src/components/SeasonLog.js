@@ -45,14 +45,16 @@ function Pick({ g, k, played }) {
 // previous game are not listed; the legend says when they get theirs.
 const noMargin = (g) => (g.oh && g.oa ? 1 / g.oh / (1 / g.oh + 1 / g.oa) : null);
 
-function Market({ g }) {
+function Market({ g, played }) {
   const p = noMargin(g);
-  if (p == null) return <span className="na">with the final</span>;
+  if (p == null) return <span className="na">{played ? "none" : "with the final"}</span>;
   const side = p >= 0.5 ? { team: g.h, p } : { team: g.a, p: 1 - p };
+  const hit = played ? (p >= 0.5) === (g.hw === 1) : null;
   return (
     <>
-      <span className="gl-pick">
+      <span className={`gl-pick${hit === true ? " ok" : hit === false ? " miss" : ""}`}>
         {side.team} {pct(side.p, 0)}
+        {hit != null && <span className="gl-mark" aria-label={hit ? "called right" : "called wrong"}>{hit ? "✓" : "✗"}</span>}
       </span>
       <span className="gl-odds">
         {g.oa.toFixed(2)} / {g.oh.toFixed(2)}
@@ -60,6 +62,12 @@ function Market({ g }) {
     </>
   );
 }
+
+// Pinnacle's record on the counted games that had a price.
+const marketRight = (rows) => {
+  const priced = rows.filter((g) => noMargin(g) != null);
+  return { right: priced.filter((g) => (noMargin(g) >= 0.5) === (g.hw === 1)).length, of: priced.length };
+};
 
 const nightLabel = (rows) => {
   const first = fiDay(rows[0].t);
@@ -118,7 +126,7 @@ export function NextGames({ games }) {
   );
 }
 
-// One played game: score, both picks with right or wrong, price, and anything that makes it not count.
+// One played game: score, both picks and Pinnacle's with right or wrong, and anything that makes it not count.
 function PlayedRow({ g }) {
   const out = (g.xo || []).flat();
   return (
@@ -139,9 +147,9 @@ function PlayedRow({ g }) {
         <small>Shadow</small>
         <Pick g={g} k="ps" played />
       </span>
-      <span className="gl-cell gl-price">
-        <small>Price away / home</small>
-        {g.oh ? `${g.oa.toFixed(2)} / ${g.oh.toFixed(2)}` : "none"}
+      <span className="gl-cell">
+        <small>Pinnacle</small>
+        <Market g={g} played />
       </span>
       {g.early && (
         <span className="gl-out">
@@ -185,7 +193,8 @@ export function LastNight({ games }) {
       <p className="gl-legend">
         {usDay(day)}, US date.{" "}
         {counted.length > 0
-          ? `Main ${right("pm")} of ${counted.length} right, Shadow ${right("ps")} of ${counted.filter((g) => g.ps != null).length}.`
+          ? `Main ${right("pm")} of ${counted.length} right, Shadow ${right("ps")} of ${counted.filter((g) => g.ps != null).length}` +
+            (marketRight(counted).of ? `, Pinnacle ${marketRight(counted).right} of ${marketRight(counted).of}.` : ".")
           : "None of these games is in the record."}
       </p>
       <section className="gl-day">
@@ -238,6 +247,7 @@ export function GameLog({ games, perPage = 7 }) {
         {rows.length > 0 && (
           <p className="gl-count">
             {MODELS.pm.name} {right("pm")} of {of("pm")} right, {MODELS.ps.name} {right("ps")} of {of("ps")}
+            {marketRight(counted).of > 0 && `, Pinnacle ${marketRight(counted).right} of ${marketRight(counted).of}`}
             {outside > 0 && `, plus ${outside} ${outside === 1 ? "game" : "games"} listed but not in the record`}
           </p>
         )}
