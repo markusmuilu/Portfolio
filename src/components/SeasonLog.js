@@ -6,7 +6,6 @@ import { MODELS, isHit, pct } from "../lib/ledger";
 // model's pick, and every played game with its score and whether each model called it.
 //   games:    { d, t, h, a, hw, hs, as, pm, ps, oh, oa, pa, xo }   (see lib/ledger.js; hs/as scores, pa predicted at,
 //             xo [home, away] players removed as out). Last season's backtest rows have no t, scores, pa or xo.
-//   schedule: { d, t, h, a } games not predicted yet
 
 const fiTime = (iso) =>
   new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Helsinki" });
@@ -41,68 +40,80 @@ function Pick({ g, k, played }) {
   );
 }
 
-// Games coming up: predicted ones with both picks and the price, the rest with the time their prediction is due.
-export function NextGames({ games, schedule = [], firstDayOnly = false }) {
-  const [all, setAll] = useState(!firstDayOnly);
+// Games coming up: every game that has a prediction right now, grouped by US game day so one night of games in
+// Finland stays together (a slate runs from the Finnish evening past midnight). Games still waiting for one team's
+// previous game are not listed; the legend says when they get theirs.
+const noMargin = (g) => (g.oh && g.oa ? 1 / g.oh / (1 / g.oh + 1 / g.oa) : null);
+
+function Market({ g }) {
+  const p = noMargin(g);
+  if (p == null) return <span className="na">with the final</span>;
+  const side = p >= 0.5 ? { team: g.h, p } : { team: g.a, p: 1 - p };
+  return (
+    <>
+      <span className="gl-pick">
+        {side.team} {pct(side.p, 0)}
+      </span>
+      <span className="gl-odds">
+        {g.oa.toFixed(2)} / {g.oh.toFixed(2)}
+      </span>
+    </>
+  );
+}
+
+const nightLabel = (rows) => {
+  const first = fiDay(rows[0].t);
+  const last = fiDay(rows[rows.length - 1].t);
+  return first === last ? first : `${first} to ${last}`;
+};
+
+export function NextGames({ games }) {
   const now = Date.now();
-  const rows = [
-    ...games.filter((g) => g.hw == null && g.t && new Date(g.t).getTime() > now - 3 * 3600e3),
-    ...schedule.filter((g) => new Date(g.t).getTime() > now),
-  ].sort((x, y) => x.t.localeCompare(y.t));
-  if (!rows.length) return <p className="note">No games in the next three days.</p>;
-  const days = groupBy(rows, (g) => fiDay(g.t));
+  const rows = games
+    .filter((g) => g.hw == null && g.pm != null && g.t && new Date(g.t).getTime() > now - 3 * 3600e3)
+    .sort((x, y) => x.d.localeCompare(y.d) || x.t.localeCompare(y.t));
+  const days = groupBy(rows, (g) => g.d);
   return (
     <div className="gl">
       <div className="gl-legend">
         <span>
-          Each game is predicted twice: early, once both teams have played their previous game, and final, 60 to 75
-          minutes before tip-off after the injury report. The record counts the final one. Times are Finnish time.
+          These are all the games with a prediction right now. A game gets its early prediction once both teams have
+          played their previous game, and its final one 60 to 75 minutes before tip-off after the injury report; the
+          record counts the final one. Pinnacle, read with the final prediction, is the bookmaker's win probability with its margin (about 2.5%)
+          removed, odds away / home below it. Times are Finnish time.
         </span>
       </div>
-      {(all ? days : days.slice(0, 1)).map((day) => (
+      {!rows.length && <p className="note">No predictions out right now. The next ones come once both teams have played their previous game.</p>}
+      {days.map((day) => (
         <section key={day.key} className="gl-day">
-          <h4>{day.key}</h4>
+          <h4>
+            {usDay(day.key)} US games <span className="gl-night">· in Finland {nightLabel(day.rows)}</span>
+          </h4>
           {day.rows.map((g) => (
-            <div key={g.t + g.h} className={`gl-row next${g.pm == null ? " waiting" : ""}`}>
+            <div key={g.t + g.h} className="gl-row next">
               <span className="gl-time">{fiTime(g.t)}</span>
               <span className="gl-game">
                 {g.a} at {g.h}
-                {g.pm != null && (
-                  <span className={`gl-round ${g.r === "early" ? "early" : "final"}`}>
-                    {g.r === "early" ? `early, final by ${fiTime(new Date(new Date(g.t).getTime() - 3600e3).toISOString())}` : "final"}
-                  </span>
-                )}
-              </span>
-              {g.pm == null ? (
-                <span className="gl-due">
-                  Early prediction once both teams have played their previous game; final by{" "}
-                  {fiTime(new Date(new Date(g.t).getTime() - 3600e3).toISOString())}
+                <span className={`gl-round ${g.r === "early" ? "early" : "final"}`}>
+                  {g.r === "early" ? `early, final by ${fiTime(new Date(new Date(g.t).getTime() - 3600e3).toISOString())}` : "final"}
                 </span>
-              ) : (
-                <>
-                  <span className="gl-cell">
-                    <small>Main</small>
-                    <Pick g={g} k="pm" />
-                  </span>
-                  <span className="gl-cell">
-                    <small>Shadow</small>
-                    <Pick g={g} k="ps" />
-                  </span>
-                  <span className="gl-cell gl-price">
-                    <small>Price away / home</small>
-                    {g.oh ? `${g.oa.toFixed(2)} / ${g.oh.toFixed(2)}` : "none"}
-                  </span>
-                </>
-              )}
+              </span>
+              <span className="gl-cell">
+                <small>Main</small>
+                <Pick g={g} k="pm" />
+              </span>
+              <span className="gl-cell">
+                <small>Shadow</small>
+                <Pick g={g} k="ps" />
+              </span>
+              <span className="gl-cell">
+                <small>Pinnacle</small>
+                <Market g={g} />
+              </span>
             </div>
           ))}
         </section>
       ))}
-      {days.length > 1 && (
-        <button type="button" className="btn quiet gl-more" onClick={() => setAll(!all)}>
-          {all ? "Show only the next game day" : `Show the next ${days.length} game days`}
-        </button>
-      )}
     </div>
   );
 }

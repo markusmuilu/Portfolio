@@ -97,7 +97,7 @@ export default function NbaPrediction() {
             </div>
             <div>
               <h3 className="tv-h">Next games</h3>
-              <NextGames games={liveAll} schedule={data.live.schedule || []} firstDayOnly />
+              <NextGames games={liveAll} />
             </div>
           </div>
         )}
