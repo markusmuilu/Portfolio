@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import LineChart from "./LineChart";
 import Src from "./Src";
-import { MODELS, euro, isHit, pct, played, shortDate, stored } from "../lib/ledger";
+import { MODELS, added, euro, isHit, pct, played, priced, shortDate } from "../lib/ledger";
 
 // Two ways into the 2025-26 backtest: follow one team through its season, or change the betting rules and watch the
 // bankroll. Everything is computed in the browser from the same per-game rows as the results table.
@@ -271,7 +271,7 @@ function simulate(games, key, { stake, fraction, minEdge }) {
 }
 
 export function BetView({ games }) {
-  const withPrice = useMemo(() => stored(games), [games]);
+  const withPrice = useMemo(() => priced(games), [games]);
   const [stake, setStake] = useState("kelly");
   const [fraction, setFraction] = useState(0.25);
   const [minEdge, setMinEdge] = useState(0);
@@ -319,7 +319,8 @@ export function BetView({ games }) {
         />
       )}
       <p className="note">
-        {withPrice.length} games with a stored price, {shortDate(withPrice[0].d)} to {shortDate(withPrice[withPrice.length - 1].d)}.
+        {withPrice.length} games with a stored price, {shortDate(withPrice[0].d)} to {shortDate(withPrice[withPrice.length - 1].d)}
+        {added(games) > 0 ? ` (${added(games)} of them with DraftKings' closing line, added afterwards).` : "."}
         The edge is how much the model's probability times the price exceeds 1. A few settings end a euro or two above
         €100, all at the smallest Kelly fractions; over 680 games that is noise, not an edge. The prices already knew most
         of what the models know.

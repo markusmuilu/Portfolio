@@ -12,9 +12,9 @@ const clip = (p) => Math.min(Math.max(p, 1e-9), 1 - 1e-9);
 
 export const played = (games) => games.filter((g) => g.hw === 0 || g.hw === 1);
 export const priced = (games) => played(games).filter((g) => g.oh && g.oa);
-// Only prices stored with the prediction. A game marked "ob" got another bookmaker's closing line afterwards (the odds
-// call returned no Pinnacle price); it counts in the market's record but nobody could have bet at it, so no paper bets.
-export const stored = (games) => priced(games).filter((g) => !g.ob);
+// Games marked "ob" got another bookmaker's closing line afterwards (the odds call returned no Pinnacle price). They
+// count everywhere a priced game does, paper bets included; the views say how many there are.
+export const added = (games) => priced(games).filter((g) => g.ob).length;
 
 // Bookmaker probability with the margin removed.
 export const marketP = (g) => (1 / g.oh) / (1 / g.oh + 1 / g.oa);

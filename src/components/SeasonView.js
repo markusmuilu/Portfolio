@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import LineChart from "./LineChart";
 import Src from "./Src";
 import { BetView } from "./SeasonExplorer";
-import { MODELS, euro, f1, flatLedger, isHit, kellyLedger, marketP, pct, played, priced, quality, stored, shortDate, signedPct } from "../lib/ledger";
+import { MODELS, euro, f1, flatLedger, isHit, kellyLedger, marketP, pct, added, played, priced, quality, shortDate, signedPct } from "../lib/ledger";
 
 // A season at a glance and, behind drawers, in depth. The same component serves 2026-27 (both models pre-game) and
 // 2025-26 (main model a backtest, regression pre-game). games: the rows that count in the record.
@@ -169,7 +169,7 @@ function RunningAccuracy({ games, backtest }) {
 // The money side: €1 on every pick, quarter Kelly, the market, the charts, and a simulator for other betting rules.
 export function Betting({ games, backtest }) {
   const s = useMemo(() => {
-    const withPrice = stored(games);
+    const withPrice = priced(games);
     const row = (key) => {
       const wp = withPrice.filter((g) => g[key] != null);
       if (!wp.length) return null;
@@ -192,6 +192,8 @@ export function Betting({ games, backtest }) {
     <div className="season">
       <p className="season-scope">
         {s.withPrice.length} games with a price stored at prediction time ({span}). Paper bets only.
+        {added(games) > 0 &&
+          ` ${added(games)} of them had no Pinnacle price stored and use DraftKings' closing line, added afterwards.`}
       </p>
       <div className="scroll-x">
         <table className="scoreboard">
@@ -271,7 +273,8 @@ export function Betting({ games, backtest }) {
             above the price. Flat staking puts €1 on the model's pick in every priced game.
           </li>
           <li>
-            The prices are the ones stored when each prediction was made, not closing prices.
+            The prices are the ones stored when each prediction was made, not closing prices
+            {added(games) > 0 ? `, except the ${added(games)} games with a closing line added afterwards.` : "."}
             {backtest && " For 2025-26 they exist from 7 January."}
           </li>
           <li>Confirming a 1% edge would take tens of thousands of bets. {s.withPrice.length} games can only rule out large ones.</li>
