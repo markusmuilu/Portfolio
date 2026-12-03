@@ -163,6 +163,11 @@ function PlayedRow({ g }) {
       {g.r === "early" && (
         <span className="gl-out">Only the early prediction was made; the final one was missed, so this game is not in the record.</span>
       )}
+      {g.ob && (
+        <span className="gl-out">
+          No Pinnacle price was stored for this game. The price shown is {g.ob}'s closing line, added afterwards.
+        </span>
+      )}
       {out.length > 0 && <span className="gl-out">Ruled out before the prediction: {out.join(", ")}</span>}
     </div>
   );

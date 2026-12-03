@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import LineChart from "./LineChart";
 import Src from "./Src";
-import { MODELS, euro, isHit, pct, played, priced, shortDate } from "../lib/ledger";
+import { MODELS, euro, isHit, pct, played, shortDate, stored } from "../lib/ledger";
 
 // Two ways into the 2025-26 backtest: follow one team through its season, or change the betting rules and watch the
 // bankroll. Everything is computed in the browser from the same per-game rows as the results table.
@@ -271,7 +271,7 @@ function simulate(games, key, { stake, fraction, minEdge }) {
 }
 
 export function BetView({ games }) {
-  const withPrice = useMemo(() => priced(games), [games]);
+  const withPrice = useMemo(() => stored(games), [games]);
   const [stake, setStake] = useState("kelly");
   const [fraction, setFraction] = useState(0.25);
   const [minEdge, setMinEdge] = useState(0);

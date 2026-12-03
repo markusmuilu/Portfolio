@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import LineChart from "./LineChart";
 import Src from "./Src";
 import { BetView } from "./SeasonExplorer";
-import { MODELS, euro, f1, flatLedger, isHit, kellyLedger, marketP, pct, played, priced, quality, shortDate, signedPct } from "../lib/ledger";
+import { MODELS, euro, f1, flatLedger, isHit, kellyLedger, marketP, pct, played, priced, quality, stored, shortDate, signedPct } from "../lib/ledger";
 
 // A season at a glance and, behind drawers, in depth. The same component serves 2026-27 (both models pre-game) and
 // 2025-26 (main model a backtest, regression pre-game). games: the rows that count in the record.
@@ -49,6 +49,7 @@ export function SeasonCards({ games, backtest }) {
     return {
       done,
       withPrice,
+      added: withPrice.filter((g) => g.ob).length,
       pm: model("pm"),
       ps: model("ps"),
       market: withPrice.length
@@ -86,7 +87,14 @@ export function SeasonCards({ games, backtest }) {
           of={s.withPrice.length}
           ll={s.market?.q.logLoss}
           f={s.market?.f}
-          note={s.market ? `On the ${s.withPrice.length} games with a stored price.` : "No stored prices yet."}
+          note={
+            s.market
+              ? `On the ${s.withPrice.length} games with a price.` +
+                (s.added
+                  ? ` ${s.added} of them had no Pinnacle price stored, so DraftKings' closing line was added afterwards.`
+                  : "")
+              : "No stored prices yet."
+          }
         />
         <Card
           title="Always home"
@@ -161,7 +169,7 @@ function RunningAccuracy({ games, backtest }) {
 // The money side: €1 on every pick, quarter Kelly, the market, the charts, and a simulator for other betting rules.
 export function Betting({ games, backtest }) {
   const s = useMemo(() => {
-    const withPrice = priced(games);
+    const withPrice = stored(games);
     const row = (key) => {
       const wp = withPrice.filter((g) => g[key] != null);
       if (!wp.length) return null;
