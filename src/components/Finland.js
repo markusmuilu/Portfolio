@@ -20,6 +20,10 @@ const fixtureDate = (w) => {
 // The prediction log, appended by the daily run and never rewritten: each game once when it first appears (early) and
 // again on the morning of the game (gameday). A game's live prediction is the latest one logged before tip-off.
 // Tip-off is Finnish time; reading it as UTC+3 errs early in winter.
+// Stretches when the daily run did not work, so nothing was logged before tip-off. Games played in a gap appear only
+// as replay. 2026: the results service started signing its API requests about 3 Nov; the run failed until the box
+// began reading the public pages in a browser on 5 Dec.
+const LOG_GAPS = [{ from: "2026-11-03", to: "2026-12-05" }];
 const loggedBeforeTip = (r) => new Date(r.predicted_at) < new Date(`${r.when.replace(" ", "T")}:00+03:00`);
 
 function usePredictionLog() {
@@ -167,6 +171,16 @@ export default function Finland() {
             </span>
           )}
         </li>
+        {LOG_GAPS.map((gp) => (
+          <li key={gp.from}>
+            <Src kind="backtest" lead />
+            <span>
+              No pre-game predictions from {dayMonth(gp.from)} to {dayMonth(gp.to)}: the results service changed and the
+              daily run failed until it was fixed. Games in that stretch are shown as replay, worked out afterwards from the
+              results before each game, and are not in the pre-game count.
+            </span>
+          </li>
+        ))}
         {played > 0 && (
           <li>
             <Src kind="backtest" lead />
