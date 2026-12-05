@@ -255,12 +255,12 @@ export function Betting({ games, backtest }) {
         <div className="charts">
           <LineChart
             title="€1 on every pick: running profit"
-            dates={s.withPrice.map((g) => g.d)}
+            dates={[s.withPrice[0].d, ...s.withPrice.map((g) => g.d)]}
             base={0}
             format={(v) => `${v < 0 ? "−" : ""}€${Math.abs(v).toFixed(0)}`}
             series={[
-              s.pm?.complete && { label: backtest ? "Main, backtest" : "Main", values: s.pm.flat.path, className: "pm" },
-              s.ps?.complete && { label: backtest ? "Shadow, pre-game" : "Shadow", values: s.ps.flat.path, className: "ps" },
+              s.pm?.complete && { label: backtest ? "Main, backtest" : "Main", values: [0, ...s.pm.flat.path], className: "pm" },
+              s.ps?.complete && { label: backtest ? "Shadow, pre-game" : "Shadow", values: [0, ...s.ps.flat.path], className: "ps" },
             ].filter(Boolean)}
           />
         </div>

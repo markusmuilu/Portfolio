@@ -312,10 +312,10 @@ export function BetView({ games }) {
       {withPrice.length > 1 && (
         <LineChart
           title="Bankroll from €100, game by game"
-          dates={withPrice.map((g) => g.d)}
+          dates={[withPrice[0].d, ...withPrice.map((g) => g.d)]}
           base={100}
           format={(v) => `€${v.toFixed(0)}`}
-          series={runs.map((r) => ({ label: MODELS[r.k].name, values: r.path, className: r.k }))}
+          series={runs.map((r) => ({ label: MODELS[r.k].name, values: [100, ...r.path], className: r.k }))}
         />
       )}
       <p className="note">
