@@ -344,12 +344,12 @@
 
 /* ---------- comparison bars ---------- */
 .cbars { margin: 0; display: grid; gap: 14px; width: 100%; max-width: 520px; }
-.cbar { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 4px 12px; align-items: center; }
+.cbar { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 4px 12px; align-items: center; }
 .cbar-label { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
 .cbar-track { height: 18px; background: rgba(14, 24, 34, 0.08); border-radius: 3px; overflow: hidden; }
 .cbar-fill { display: block; height: 100%; background: var(--muted); opacity: 0.55; border-radius: 3px; }
 .cbar.strong .cbar-fill { background: var(--accent); opacity: 1; }
-.cbar-value { font-family: var(--display); font-weight: 800; font-size: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+.cbar-value { font-family: var(--display); font-weight: 800; font-size: 20px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cbar.strong .cbar-value { color: var(--accent); }
 .cbars figcaption { font-size: 14px; color: var(--muted); max-width: 60ch; }
 
