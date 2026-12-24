@@ -23,7 +23,7 @@ const fixtureDate = (w) => {
 // Stretches when the daily run did not work, so nothing was logged before tip-off. Games played in a gap appear only
 // as replay. 2026: the results service started signing its API requests about 3 Nov; the run failed until the box
 // began reading the public pages in a browser on 5 Dec.
-const LOG_GAPS = [{ from: "2026-11-03", to: "2026-12-05" }];
+const LOG_GAPS = [{ from: "2026-11-03", to: "2026-12-04" }];
 const loggedBeforeTip = (r) => new Date(r.predicted_at) < new Date(`${r.when.replace(" ", "T")}:00+03:00`);
 
 function usePredictionLog() {
@@ -175,9 +175,10 @@ export default function Finland() {
           <li key={gp.from}>
             <Src kind="backtest" lead />
             <span>
-              No pre-game predictions from {dayMonth(gp.from)} to {dayMonth(gp.to)}: the results service changed and the
-              daily run failed until it was fixed. Games in that stretch are shown as replay, worked out afterwards from the
-              results before each game, and are not in the pre-game count.
+              No new predictions were logged from {dayMonth(gp.from)} to {dayMonth(gp.to)}: the results service changed
+              and the daily run failed until it was fixed. Games in that stretch that already had an early prediction from
+              before keep it and count as pre-game; the rest are shown as replay, worked out afterwards from the results
+              before each game, and are not in the pre-game count.
             </span>
           </li>
         ))}
@@ -328,7 +329,7 @@ export default function Finland() {
                       {pct(c ? c.pWin : g.p_win, 0)}
                       {c && <Src kind="live" />}
                     </td>
-                    <td className={g.won ? "ok" : "miss"}>
+                    <td className={`nw ${g.won ? "ok" : "miss"}`}>
                       {g.won ? "W" : "L"} {g.score}
                     </td>
                   </tr>
@@ -394,8 +395,7 @@ export default function Finland() {
       )}
 
       <p className="note">
-        Ratings move with each final score. Updated {shortDate(data.generated_at.slice(0, 10))} {data.generated_at.slice(0, 4)}. There are no betting prices for
-        these leagues in any open data source, so nothing here is compared with a bookmaker.
+        Ratings move after each result. Updated {shortDate(data.generated_at.slice(0, 10))} {data.generated_at.slice(0, 4)}.
       </p>
     </div>
   );

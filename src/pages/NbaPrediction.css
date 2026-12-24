@@ -577,3 +577,9 @@
 .field-navy .fin-team .tv-stats li { background: rgba(255, 255, 255, 0.06); }
 .field-navy .tv-stats li { background: var(--navy-surface); }
 .field-navy .drawer-btn[aria-expanded="true"] { color: var(--navy); }
+
+@media (max-width: 640px) {
+  .tv-table { font-size: 14px; }
+  .tv-table th, .tv-table td { padding-right: 8px; }
+  .tv-table td:first-child, .tv-table td.nw { white-space: nowrap; }
+}

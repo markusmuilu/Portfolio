@@ -44,7 +44,7 @@ const STEPS = [
     shape: "15 players × 23 numbers",
     pic: <Grid rows={15} cols={23} />,
     title: "Each player",
-    text: "Up to 15 players per team, from the team's previous game; the running model also drops anyone the injury report lists as out. Each player is 23 numbers: last-10-game form (minutes, points, rebounds, assists, steals, blocks, turnovers, plus-minus), season averages, shooting and usage rates per 36 minutes, and how many games and days of rest are behind him.",
+    text: "Up to 15 players per team, from the team's previous game; the running model also drops anyone ESPN's injury list shows as out. Each player is 23 numbers: last-10-game form (minutes, points, rebounds, assists, steals, blocks, turnovers, plus-minus), season averages, shooting and usage rates per 36 minutes, and how many games and days of rest are behind him.",
   },
   {
     shape: "23 → 32 → 16, per player",

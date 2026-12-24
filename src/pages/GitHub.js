@@ -26,7 +26,7 @@ const repos = [
   {
     name: "basketball-cv",
     description:
-      "Player, ball and event detection on NBA broadcast footage: RF-DETR fine-tuned, with ByteTrack following players across frames. 0.561 mAP on a held-out split; the ball and jersey numbers are the weakest classes. Unfinished.",
+      "Player, ball and event detection on NBA broadcast footage: RF-DETR fine-tuned, with ByteTrack following players across frames. 0.561 mAP on the dataset's test split, drawn from the same games as training; the ball and jersey numbers are the weakest classes. Unfinished.",
     tags: "Python, PyTorch, RF-DETR, ByteTrack, Jupyter",
   },
   {

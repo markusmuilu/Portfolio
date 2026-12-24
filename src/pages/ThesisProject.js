@@ -22,7 +22,7 @@ const steps = [
   [
     "Tuning",
     <>
-      Grid search over 5 hyperparameters per model on the first two folds, wrist position. Best LightGBM settings:{" "}
+      Grid search over 5 hyperparameters per model on the first two folds, wrist position. Best LightGBM settings by macro F1:{" "}
       <code>num_leaves=60, lr=0.05, n_estimators=400</code>.
     </>,
   ],
@@ -40,8 +40,8 @@ export default function ThesisProject() {
           <h1 className="h1-long">Improving gym exercise recognition with Light Gradient Boosting</h1>
           <p className="lede">
             Tests whether LightGBM recognises gym exercises from wearable sensor data better than Random Forest, at three
-            sensor positions, with each subject held out in turn. LightGBM scored higher at all three and trained in
-            under half the time.
+            sensor positions, with each subject held out in turn. LightGBM scored higher at all three, by a margin
+            inside the fold-to-fold spread, and with the same 100 trees as Random Forest it trained in under half the time.
           </p>
           <p className="stack-line">Bachelor's thesis, Aalto University, 2026. Grade 5 of 5.</p>
           <div className="actions">

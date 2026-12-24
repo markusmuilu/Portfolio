@@ -77,8 +77,8 @@ export default function FinnishBasketball() {
         >
           <p>
             A <b>pre-game</b> number comes from predictions stored before each game. A <b>backtest</b> scores the model
-            afterwards on games it was not tuned on. Pre-game logging started on 16 October 2026, so most of the record is
-            still a backtest.
+            afterwards on games it was not tuned on. Pre-game logging started on 16 October 2026. Games before that, games
+            in the November gap without an early prediction, and all of 2025-26 are backtests.
           </p>
         </SourceTable>
       </Row>

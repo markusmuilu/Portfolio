@@ -18,7 +18,7 @@ function Card({ title, sub, kind, q, n, of, ll, f, note }) {
       </p>
       <p className="sv-sub">{sub}</p>
       <p className="sv-big">{q == null ? "n/a" : pct(q)}</p>
-      <p className="sv-of">{n == null ? "no games yet" : `${n} of ${of} called right`}</p>
+      <p className="sv-of">{n == null ? "no games yet" : `${n.toLocaleString("en")} of ${of.toLocaleString("en")} called right`}</p>
       <dl className="sv-metrics">
         <div>
           <dt>Log loss</dt>
@@ -108,7 +108,7 @@ export function SeasonCards({ games, backtest }) {
       </div>
       {s.both > 0 && (
         <p className="sv-compare">
-          On the {s.both} games both models predicted, they disagreed on <b>{s.split}</b>
+          On the {s.both.toLocaleString("en")} games both models predicted, they disagreed on <b>{s.split}</b>
           {s.split > 0 && (
             <>
               , and the main model was right in <b>{s.splitMain}</b> of those

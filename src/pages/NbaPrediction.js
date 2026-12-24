@@ -194,7 +194,7 @@ function Sources({ data }) {
           what: "2026-27, both models",
           kind: "live",
           detail:
-            "Each game is predicted twice and both are stored: early, once both teams have played their previous game, and final, 60 to 75 minutes before tip-off after the injury report. The record counts the final prediction, with the price at that moment.",
+            "Each game is predicted twice and both are stored: early, once both teams have played their previous game, and final, 60 to 75 minutes before tip-off after reading ESPN's injury list. The record counts the final prediction, with the price at that moment.",
         },
         {
           what: "21 October 2026",

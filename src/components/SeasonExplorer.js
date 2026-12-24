@@ -118,7 +118,7 @@ export function TeamView({ games, backtest = true }) {
 
       <div className="tv-focus" id="team-focus">
         <h3 className="tv-h">
-          {team}, {all.length} {all.length === 1 ? "game" : "games"}, {rows.length} predicted before tip-off
+          {team}, {all.length} {all.length === 1 ? "game" : "games"}, {rows.length} {backtest && model === "pm" ? "with a backtest prediction" : "predicted before tip-off"}
         </h3>
         <ul className="tv-stats four">
           <li>
@@ -223,7 +223,7 @@ export function TeamView({ games, backtest = true }) {
                     {g.h === team ? "vs" : "at"} {opp(g)}
                   </td>
                   <td className="num">{g[model] != null ? pct(pTeam(g), 0) : "n/a"}</td>
-                  <td>
+                  <td className="nw">
                     {won(g) ? "Won" : "Lost"}
                     {g.hs != null && ` ${g.h === team ? g.hs : g.as}-${g.h === team ? g.as : g.hs}`}
                   </td>

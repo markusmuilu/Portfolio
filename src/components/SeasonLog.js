@@ -86,7 +86,7 @@ export function NextGames({ games }) {
       <div className="gl-legend">
         <span>
           These are all the games with a prediction right now. A game gets its early prediction once both teams have
-          played their previous game, and its final one 60 to 75 minutes before tip-off after the injury report; the
+          played their previous game, and its final one 60 to 75 minutes before tip-off after reading ESPN's injury list; the
           record counts the final one. Pinnacle, read with the final prediction, is the bookmaker's win probability with its margin (about 2.5%)
           removed, odds away / home below it. Times are Finnish time.
         </span>
@@ -128,7 +128,9 @@ export function NextGames({ games }) {
 
 // One played game: score, both picks and Pinnacle's with right or wrong, and anything that makes it not count.
 function PlayedRow({ g }) {
-  const out = (g.xo || []).flat();
+  const out = (g.xo || [])
+    .map((names, i) => (names?.length ? `${i === 0 ? g.h : g.a} ${names.join(", ")}` : null))
+    .filter(Boolean);
   return (
     <div className={`gl-row${g.r === "reconstructed" ? " recon" : ""}`}>
       <span className="gl-game">
@@ -168,7 +170,7 @@ function PlayedRow({ g }) {
           No Pinnacle price was stored for this game. The price shown is {g.ob}'s closing line, added afterwards.
         </span>
       )}
-      {out.length > 0 && <span className="gl-out">Ruled out before the prediction: {out.join(", ")}</span>}
+      {out.length > 0 && <span className="gl-out">Ruled out before the prediction: {out.join("; ")}</span>}
     </div>
   );
 }

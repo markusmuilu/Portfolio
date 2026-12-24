@@ -95,13 +95,13 @@ export default function Home() {
           <Link to="/home_heating" className="pb-visual chart" aria-label="Building automation bridge">
             <CompareBars
               rows={[
-                { label: "Day's average electricity price", value: 6.83 },
-                { label: "Average price the heating paid", value: 5.44, strong: true },
+                { label: "Day's average electricity price", value: 11.78 },
+                { label: "Average price the heating paid", value: 9.69, strong: true },
               ]}
-              max={7}
+              max={13}
               format={(v) => `${v.toFixed(2)} c`}
             />
-            <span className="pb-cap">Cents per kWh, 6 to 26 October, rooms on price control</span>
+            <span className="pb-cap">Cents per kWh, 6 October to 23 December, rooms on price control</span>
           </Link>
           <div className="pb-text">
             <h3>
@@ -114,8 +114,8 @@ export default function Home() {
             </p>
             <ul className="pb-stats">
               <li><b>24</b>heating zones back under control</li>
-              <li><b>20%</b>less per kWh than the day's average price, over the first three weeks</li>
-              <li><b>2x</b>more accurate solar forecast than "same as yesterday"</li>
+              <li><b>18%</b>less per kWh than the day's average price, 6 October to 23 December</li>
+              <li><b>2x</b>more accurate solar forecast than "same as yesterday", in October</li>
             </ul>
             <Link to="/home_heating" className="pb-more">See the build</Link>
           </div>
@@ -221,6 +221,12 @@ export default function Home() {
           <li className="entry">
             <h3>M.Sc., Machine Learning, Data Science and Artificial Intelligence, Aalto University</h3>
             <span className="when">2026 to Feb 2029, expected</span>
+            <p className="figures">
+              <span>
+                GPA <b>5.0</b> / 5 so far
+              </span>
+              <span>30 ECTS</span>
+            </p>
           </li>
           <li className="entry">
             <h3>B.Sc., Electrical Engineering (Information Technology), Aalto University</h3>
@@ -253,6 +259,27 @@ export default function Home() {
 
       <Row label="Also" field="surface">
         <ul className="entries">
+          <li className="entry">
+            <h3>Junction 2026</h3>
+            <span className="when">Nov 2026</span>
+            <p>
+              Second place in Verda's challenge, working solo, at my first hackathon. I built Blueprint Evidence for Stoa's
+              challenge: give it a construction drawing and ask something like how many fire doors are on a floor, and it
+              answers and marks on the drawing where the number came from. 84.8% right on the 39,807-question test set.{" "}
+              <a href="https://github.com/markusmuilu/blueprint-evidence" target="_blank" rel="noopener noreferrer">
+                Code on GitHub
+              </a>
+            </p>
+          </li>
+          <li className="entry">
+            <h3>Volunteer lead, Slush Drivers team</h3>
+            <span className="when">Nov 2026</span>
+            <p>Recruited our own drivers in the autumn and coordinated them during Slush week.</p>
+          </li>
+          <li className="entry">
+            <h3>Chair of the board, Aalto Basket</h3>
+            <span className="when">since Feb 2026</span>
+          </li>
           <li className="entry">
             <h3>Basketball</h3>
             <span className="when">youth national teams</span>

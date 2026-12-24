@@ -15,7 +15,7 @@ const modes = [
     "Thermostat",
     "A plain setpoint thermostat that ignores price. This is the layer everything else sits on top of, and what a zone falls back to.",
   ],
-  ["Manual", "The zone's heating does what you set it to and stays there. No other controller touches it while the zone is in this mode."],
+  ["Manual", "The zone's heating does what you set it to and stays there. No other controller touches it while the zone is in this mode, apart from the per-phase limit."],
   ["Solar", "Runs on solar surplus, with a configurable allowance for how much grid import is acceptable before it stops."],
 ];
 
@@ -54,18 +54,18 @@ export default function HomeHeating() {
         </ul>
       </Row>
 
-      <Row label="Results so far" field="surface">
+      <Row label="Results, autumn 2026" field="surface">
         <div className="hh-results">
           <div>
             <h3 className="row-title">Heating in the cheaper hours</h3>
             <CompareBars
               rows={[
-                { label: "Day's average electricity price", value: 6.83 },
-                { label: "Average price the heating paid", value: 5.44, strong: true },
+                { label: "Day's average electricity price", value: 11.78 },
+                { label: "Average price the heating paid", value: 9.69, strong: true },
               ]}
-              max={7}
+              max={13}
               format={(v) => `${v.toFixed(2)} c/kWh`}
-              caption="6 to 26 October, the first three weeks with the rooms on price control: 659 kWh of heating, 20 % cheaper per kWh than buying the same energy at each day's average price, a saving of €9.18. Prices are spot plus transfer, without tax and the retailer's margin, which are the same in every hour. Three autumn weeks, so not a yearly figure."
+              caption="6 October to 23 December 2026, with the rooms on price control: 3,384 kWh of heating, 17.8 % cheaper per kWh than buying the same energy at each day's average price, a saving of €70.91. From November the transfer price is lower at night, so part of the saving from then on comes from that cheaper night transfer, not from following the spot price. Prices are spot (with VAT) plus transfer, without electricity tax and the retailer's margin, which are the same in every hour. Autumn and early winter, so not a yearly figure."
             />
           </div>
           <div>
@@ -105,7 +105,7 @@ export default function HomeHeating() {
         <h3 className="row-title">Built from scratch on top of the existing wiring</h3>
         <div className="prose">
           <p>
-            The Fidelix FX-2020 and everything wired to it, 24 heating circuits and their sensors, were still good. What
+            The Fidelix FX-2020 and everything wired to it, 24 heating circuits and most of their sensors, were still good. What
             had failed was the Windows CE computer sitting on top of it, and with it per-circuit control of the heating.
             What was left was a single thermostat on the wall governing the whole house. In a house with 24 separately
             wired circuits that is not enough control to keep rooms warm, and they were cold.
@@ -118,17 +118,20 @@ export default function HomeHeating() {
             be worked out against the live panel.
           </p>
           <p>
-            On top of that sits a Raspberry Pi running Home Assistant, and eighteen AppDaemon apps in Python: the bridge
-            itself, the thermostats, the price optimiser, the mode selector, the solar forecast, cost tracking, data
-            loggers, and a watchdog that checks every signal is still arriving.
+            On top of that sits a Raspberry Pi running Home Assistant, and twenty-one AppDaemon apps in Python: the bridge
+            itself, the thermostats, the price optimiser, the mode selector, the solar forecast, a per-phase load limit,
+            cost tracking, data loggers, and a watchdog that checks every signal is still arriving. The published
+            repository holds six of them: the bridge, the two thermostats, an earlier version of the price optimiser, the
+            mode selector and the watchdog.
           </p>
         </div>
       </Row>
 
       <Row label="Modes" sub="one chosen per zone">
         <p className="prose-lead">
-          Each zone picks which controller drives its heating. The choice is the single source of truth, so nothing
-          overrides anything and a switch you set stays where you set it.
+          Each zone picks which controller drives its heating. The choice is the single source of truth, so the
+          controllers never fight and a switch you set stays where you set it. The one exception is the per-phase limit,
+          which can switch any zone off for 15 minutes when a phase is overloaded.
         </p>
         <ul className="entries">
           {modes.map(([title, body]) => (
