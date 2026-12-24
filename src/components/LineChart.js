@@ -1,9 +1,25 @@
+import { useEffect, useState } from "react";
 import { monthName } from "../lib/ledger";
 
-// A plain line chart drawn in SVG. Each series is labelled at its last point instead of in a legend.
+// True on a phone-width screen. Starts false so the prerendered HTML and the first render agree.
+function useNarrow(query = "(max-width: 640px)") {
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const on = () => setNarrow(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, [query]);
+  return narrow;
+}
+
+// A plain line chart drawn in SVG. Each series is labelled at its last point instead of in a legend; on a phone the
+// chart is drawn at phone width so the whole season fits, and the labels move to a legend under it.
 // series: [{ label, values, className }], dates: one date per x position, base: reference line (0 or the start).
 export default function LineChart({ series, dates, base, format, title }) {
-  const W = 760, H = 220, L = 46, R = 92, T = 14, B = 26;
+  const narrow = useNarrow();
+  const W = narrow ? 360 : 760, H = narrow ? 200 : 220, L = narrow ? 40 : 46, R = narrow ? 10 : 92, T = 14, B = 26;
   const n = dates.length;
   const all = series.flatMap((s) => s.values).concat(base);
   let lo = Math.min(...all), hi = Math.max(...all);
@@ -27,7 +43,7 @@ export default function LineChart({ series, dates, base, format, title }) {
     <figure className="chart">
       <figcaption>{title}</figcaption>
       <div className="chart-scroll">
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={title}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={title} className={narrow ? "fit" : undefined}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} className="grid" />
@@ -50,13 +66,22 @@ export default function LineChart({ series, dates, base, format, title }) {
             points={s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}
           />
         ))}
-        {ends.map(({ s, y: ly }) => (
+        {!narrow && ends.map(({ s, y: ly }) => (
           <text key={s.label} x={W - R + 8} y={ly + 4} className={`end ${s.className}`}>
             {s.label} {format(s.values[s.values.length - 1])}
           </text>
         ))}
       </svg>
       </div>
+      {narrow && (
+        <ul className="chart-legend">
+          {series.map((s) => (
+            <li key={s.label} className={s.className}>
+              {s.label} <b>{format(s.values[s.values.length - 1])}</b>
+            </li>
+          ))}
+        </ul>
+      )}
     </figure>
   );
 }

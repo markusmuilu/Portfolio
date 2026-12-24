@@ -14,7 +14,7 @@ const pages = [
     path: "/",
     title: "Markus Muilu | Portfolio",
     description:
-      "Markus Muilu, Junior Data Scientist at Elo and M.Sc. student in Machine Learning, Data Science and AI at Aalto University. Projects in ML pipelines, data systems and building automation.",
+      "Markus Muilu, Machine Learning Engineer at Synergi and M.Sc. student in Machine Learning, Data Science and AI at Aalto University. Projects in ML pipelines, data systems and building automation.",
   },
   {
     path: "/nba_prediction",

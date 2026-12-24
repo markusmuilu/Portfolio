@@ -7,11 +7,16 @@ import "./Home.css";
 
 const experience = [
   {
+    title: "Machine Learning Engineer, Synergi",
+    when: "Dec 2026 to present",
+    items: ["Energy forecasting and optimisation, helping make flexible use of EVs, solar and home batteries"],
+  },
+  {
     title: "Junior Data Scientist, Elo",
-    when: "May 2026 to present",
+    when: "May 2026 to Dec 2026",
     items: [
-      "Building a recommendation model as the responsible data scientist",
-      "Building and deploying production ML model pipelines in Azure and Databricks",
+      "Developed a recommendation model as the responsible data scientist",
+      "Built and deployed production ML model pipelines in Azure and Databricks",
       "Built a customer activity score and put it into daily production through Azure Data Factory",
       "Rebuilt a service coverage index from its Power BI DAX logic as a Databricks pipeline, scheduled through Azure Data Factory",
       "Presented results to business stakeholders",
@@ -67,8 +72,9 @@ export default function Home() {
           </h1>
           <img src="/CV_kuva.jpeg" alt="Markus Muilu" className="home-photo" width="176" height="220" />
           <p className="lede">
-            I build machine learning systems and the pipelines that keep them running. At Elo I build production ML
-            pipelines in Azure and Databricks. I finished my bachelor's at Aalto in June 2026 and am now studying for the M.Sc. in
+            I build machine learning systems and the pipelines that keep them running. I'm a Machine Learning Engineer
+            at Synergi, working on energy forecasting and optimisation. Before that I built production ML pipelines in
+            Azure and Databricks at Elo. I finished my bachelor's at Aalto in June 2026 and am now studying for the M.Sc. in
             Machine Learning, Data Science and Artificial Intelligence there.
           </p>
           <div className="actions">
@@ -214,7 +220,7 @@ export default function Home() {
         <ul className="entries">
           <li className="entry">
             <h3>M.Sc., Machine Learning, Data Science and Artificial Intelligence, Aalto University</h3>
-            <span className="when">2026 to 2028</span>
+            <span className="when">2026 to Feb 2029, expected</span>
           </li>
           <li className="entry">
             <h3>B.Sc., Electrical Engineering (Information Technology), Aalto University</h3>

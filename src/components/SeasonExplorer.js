@@ -270,7 +270,7 @@ function simulate(games, key, { stake, fraction, minEdge }) {
   return { path, bank, bets, wins, staked, worst };
 }
 
-export function BetView({ games }) {
+export function BetView({ games, backtest }) {
   const withPrice = useMemo(() => priced(games), [games]);
   const [stake, setStake] = useState("kelly");
   const [fraction, setFraction] = useState(0.25);
@@ -320,10 +320,12 @@ export function BetView({ games }) {
       )}
       <p className="note">
         {withPrice.length} games with a stored price, {shortDate(withPrice[0].d)} to {shortDate(withPrice[withPrice.length - 1].d)}
-        {added(games) > 0 ? ` (${added(games)} of them with DraftKings' closing line, added afterwards).` : "."}
-        The edge is how much the model's probability times the price exceeds 1. A few settings end a euro or two above
-        €100, all at the smallest Kelly fractions; over 680 games that is noise, not an edge. The prices already knew most
-        of what the models know.
+        {added(games) > 0 ? ` (${added(games)} of them with DraftKings' closing line, added afterwards).` : "."}{" "}
+        The edge is how much the model's probability times the price exceeds 1.{" "}
+        {backtest
+          ? "A few settings end a euro or two above €100, all at the smallest Kelly fractions; over 680 games that is noise, not an edge. "
+          : ""}
+        The prices already knew most of what the models know.
       </p>
     </div>
   );

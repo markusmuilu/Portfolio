@@ -282,7 +282,7 @@ export function Betting({ games, backtest }) {
       </div>
       <div className="sv-sim">
         <h3>Try other betting rules</h3>
-        <BetView games={games} />
+        <BetView games={games} backtest={backtest} />
       </div>
     </div>
   );
